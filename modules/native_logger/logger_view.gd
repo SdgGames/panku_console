@@ -33,7 +33,7 @@ func add_log(message:String, level:int):
 	#update tags
 	for tag in tags_container.get_children():
 		tag.check(message)
-	
+
 	if logs.size() > 0:
 		var last_log = logs.back()
 		if (last_log["message"] == message) and (Time.get_unix_time_from_system() - last_log["timestamp"] < 1.0):
@@ -48,7 +48,7 @@ func add_log(message:String, level:int):
 		"timestamp": Time.get_unix_time_from_system(),
 		"count": 1
 	})
-	
+
 	#TODO: support more logs
 	if logs.size() >= MAX_LOGS:
 		logs = logs.slice(int(MAX_LOGS / 2))
@@ -87,7 +87,7 @@ func add_tag(filter_string:String):
 		tag.rm_btn.self_modulate = Color("#0a1014")
 	elif filter_string == "[error]":
 		tag.self_modulate = Color("#d91f11")
-	
+
 	tags_container.add_child(tag)
 	tags_container2.show()
 

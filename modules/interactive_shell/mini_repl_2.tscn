@@ -1,12 +1,12 @@
 [gd_scene load_steps=10 format=3 uid="uid://7782tkm11uco"]
 
-[ext_resource type="PackedScene" uid="uid://bme8twac4ick5" path="res://addons/panku_console/modules/interactive_shell/input_field/input_area.tscn" id="1_cerpp"]
-[ext_resource type="Script" uid="uid://cuwgt1bn016vc" path="res://addons/panku_console/modules/interactive_shell/mini_repl_2.gd" id="1_qrxrm"]
-[ext_resource type="Script" uid="uid://dbr77c1tiiama" path="res://addons/panku_console/modules/interactive_shell/console_ui/repl.gd" id="1_tygtx"]
-[ext_resource type="Theme" uid="uid://bk18yfu0d77wk" path="res://addons/panku_console/res/panku_console_theme.tres" id="1_yfc5r"]
-[ext_resource type="Shader" uid="uid://finv01om54in" path="res://addons/panku_console/res/shader/simple_fast_blur.gdshader" id="4_djxpe"]
-[ext_resource type="PackedScene" uid="uid://cbijhl1nhy64n" path="res://addons/panku_console/modules/interactive_shell/console_ui/help_bar.tscn" id="5_5o0t3"]
-[ext_resource type="PackedScene" uid="uid://b3jf18wonocnv" path="res://addons/panku_console/modules/interactive_shell/hints_list/hints_list.tscn" id="5_i3ldx"]
+[ext_resource type="PackedScene" path="res://addons/panku_console/modules/interactive_shell/input_field/input_area.tscn" id="1_cerpp"]
+[ext_resource type="Script" path="res://addons/panku_console/modules/interactive_shell/mini_repl_2.gd" id="1_qrxrm"]
+[ext_resource type="Script" path="res://addons/panku_console/modules/interactive_shell/console_ui/repl.gd" id="1_tygtx"]
+[ext_resource type="Theme" path="res://addons/panku_console/res/panku_console_theme.tres" id="1_yfc5r"]
+[ext_resource type="Shader" path="res://addons/panku_console/res/shader/simple_fast_blur.gdshader" id="4_djxpe"]
+[ext_resource type="PackedScene" path="res://addons/panku_console/modules/interactive_shell/console_ui/help_bar.tscn" id="5_5o0t3"]
+[ext_resource type="PackedScene" path="res://addons/panku_console/modules/interactive_shell/hints_list/hints_list.tscn" id="5_i3ldx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xty2u"]
 
