@@ -54,6 +54,7 @@ func init_module():
 		func(v:bool):
 			if output_overlay_display_mode == ScreenOverlayDisplayMode.ShowIfShellVisible:
 				output_overlay.visible = v
+				logger_ui.flush_if_dirty()
 	)
 
 	# load data
@@ -93,6 +94,13 @@ func set_overlay_display_mode(mode:ScreenOverlayDisplayMode):
 		output_overlay.visible = core.get_shell_visibility()
 	elif output_overlay_display_mode == ScreenOverlayDisplayMode.NeverShow:
 		output_overlay.visible = false
+	# Rebuild the log text if lines arrived while everything was hidden.
+	logger_ui.flush_if_dirty()
+
+# True when the screen overlay is showing (the logger view checks this before
+# rebuilding, since overlay text rides content_updated).
+func is_overlay_visible() -> bool:
+	return output_overlay != null and output_overlay.visible
 
 func set_show_timestamp(v:bool):
 	show_timestamp = v

@@ -19,6 +19,10 @@ const MAX_LOGS = 128
 var current_filter:String = ""
 var logs:Array = []
 
+# True when logs changed since the last update_view(); rebuilds are deferred
+# to _process (once per frame) and skipped entirely while nobody is watching.
+var _view_dirty:bool = false
+
 const CFG_LOGGER_TAGS = "logger_tags"
 const CFG_LOGGER_OUTPUT_FONT_SIZE = "logger_output_font_size"
 
@@ -39,7 +43,7 @@ func add_log(message:String, level:int):
 		if (last_log["message"] == message) and (Time.get_unix_time_from_system() - last_log["timestamp"] < 1.0):
 			last_log["count"] += 1
 			last_log["timestamp"] = Time.get_unix_time_from_system()
-			update_view()
+			_queue_update_view()
 			return
 
 	logs.push_back({
@@ -53,7 +57,28 @@ func add_log(message:String, level:int):
 	if logs.size() >= MAX_LOGS:
 		logs = logs.slice(int(MAX_LOGS / 2))
 
-	update_view()
+	_queue_update_view()
+
+# Coalesce log-driven rebuilds: N lines in a frame = one rebuild, and no
+# rebuild at all while both the window and the overlay are hidden (the full
+# MAX_LOGS BBCode re-parse cost ~2.4 ms per line otherwise).
+func _queue_update_view():
+	_view_dirty = true
+	set_process(true)
+
+func _process(_delta):
+	set_process(false)
+	if not _view_dirty:
+		return
+	if is_visible_in_tree() or (_module != null and _module.is_overlay_visible()):
+		update_view()
+
+# Rebuild on the next frame if log lines arrived while hidden (called when the
+# window or overlay visibility changes; _process re-checks that a viewer exists,
+# so a hide event never triggers a rebuild).
+func flush_if_dirty():
+	if _view_dirty:
+		set_process(true)
 
 func search(filter_string:String):
 	current_filter = filter_string
@@ -92,7 +117,7 @@ func add_tag(filter_string:String):
 	tags_container2.show()
 
 func update_view():
-	#TODO: optimization
+	_view_dirty = false
 	var result:PackedStringArray = PackedStringArray()
 
 	for log in logs:
@@ -146,5 +171,6 @@ func _ready():
 			search_box.clear()
 	)
 	cls_btn.pressed.connect(clear_all)
+	visibility_changed.connect(flush_if_dirty)
 
 	clear_all()
