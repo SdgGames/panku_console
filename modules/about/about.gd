@@ -20,6 +20,8 @@ func _ready():
 			OS.shell_open("https://github.com/Ark2000/PankuConsole")
 	)
 	
+	# The update checker module is optional (an export may leave it out): no button without it.
+	check_update_button.visible = _module.core.module_manager.has_module("check_latest_release")
 	check_update_button.pressed.connect(
 		func():
 			_module.core.gd_exprenv.execute("check_latest_release.check()")

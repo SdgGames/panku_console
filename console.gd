@@ -10,6 +10,9 @@ signal toggle_console_action_just_pressed()
 const SingletonName = "Panku"
 const SingletonPath = "/root/" + SingletonName
 const ToggleConsoleAction = "toggle_console"
+# The update checker is the only module that contacts a server. An export preset may leave its
+# folder out (for platforms where a game must not do that by itself): the console runs without it.
+const UpdateCheckerModule = "modules/check_latest_release/module.gd"
 
 # create_data_controller(objs:Array[Object]) -> PankuLynxWindow
 var create_data_controller_window:Callable = func(objs:Array): return null
@@ -67,7 +70,6 @@ func _ready():
 		PankuModuleHistoryManager.new(),
 		PankuModuleEngineTools.new(),
 		PankuModuleKeyboardShortcuts.new(),
-		PankuModuleCheckLatestRelease.new(),
 		PankuModuleInteractiveShell.new(),
 		PankuModuleGeneralSettings.new(),
 		PankuModuleDataController.new(),
@@ -78,6 +80,11 @@ func _ready():
 		PankuModuleAbout.new(),
 		PankuModuleSnakeGame.new(),
 	]
+	# The update checker is loaded by path, not by class name, so that this script still compiles
+	# in an export that left the module out. It keeps its place after the keyboard shortcuts.
+	var update_checker_path:String = get_script().resource_path.get_base_dir().path_join(UpdateCheckerModule)
+	if ResourceLoader.exists(update_checker_path, "GDScript"):
+		modules.insert(6, load(update_checker_path).new())
 	module_manager.init_manager(self, modules)
 
 func _notification(what):
