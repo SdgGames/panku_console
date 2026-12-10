@@ -138,6 +138,9 @@ func update_view():
 			s = "[color=#a0a0a0][%s][/color] %s" % [time_str, s]
 		result.append(s)
 
+	for tag in tags_container.get_children():
+		tag.refresh_text()
+
 	var content:String = "\n".join(result)
 	#sync content
 	rlabel.text = content
