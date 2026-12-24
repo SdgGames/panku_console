@@ -28,11 +28,14 @@ const CFG_LOGGER_OUTPUT_FONT_SIZE = "logger_output_font_size"
 
 #level: #1.info 2.warning 3.error
 func add_log(message:String, level:int):
-	#add prefix
+	#add prefix: message is the readable text (for tags and search), bbcode is what the labels show
+	var bbcode := PankuUtils.escape_bbcode(message)
 	if level == 2:
-		message = "[bgcolor=yellow][color=black][warning][/color][/bgcolor] " + message
+		message = "[warning] " + message
+		bbcode = "[bgcolor=yellow][color=black][lb]warning][/color][/bgcolor] " + bbcode
 	elif level == 3:
-		message = "[bgcolor=red][color=white][error][/color][/bgcolor] " + message
+		message = "[error] " + message
+		bbcode = "[bgcolor=red][color=white][lb]error][/color][/bgcolor] " + bbcode
 
 	#update tags
 	for tag in tags_container.get_children():
@@ -40,7 +43,7 @@ func add_log(message:String, level:int):
 
 	if logs.size() > 0:
 		var last_log = logs.back()
-		if (last_log["message"] == message) and (Time.get_unix_time_from_system() - last_log["timestamp"] < 1.0):
+		if (last_log["bbcode"] == bbcode) and (Time.get_unix_time_from_system() - last_log["timestamp"] < 1.0):
 			last_log["count"] += 1
 			last_log["timestamp"] = Time.get_unix_time_from_system()
 			_queue_update_view()
@@ -48,6 +51,7 @@ func add_log(message:String, level:int):
 
 	logs.push_back({
 		"message": message,
+		"bbcode": bbcode,
 		"level": level,
 		"timestamp": Time.get_unix_time_from_system(),
 		"count": 1
@@ -125,11 +129,11 @@ func update_view():
 			continue
 		var s = ""
 		if log["level"] == 1:
-			s = log["message"]
+			s = log["bbcode"]
 		elif log["level"] == 2:
-			s = "[color=#e1ed96]%s[/color]" % log["message"]
+			s = "[color=#e1ed96]%s[/color]" % log["bbcode"]
 		elif log["level"] == 3:
-			s = "[color=#dd7085]%s[/color]" % log["message"]
+			s = "[color=#dd7085]%s[/color]" % log["bbcode"]
 		if log["count"] > 1:
 			s = "[b](%d)[/b] %s" % [log["count"], s]
 		# add timestamp prefix

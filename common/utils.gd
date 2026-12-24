@@ -36,6 +36,10 @@ static func interp(from, to, lambda: float, delta: float):
 		if abs(from - to) < 0.01: from = to
 	return lerp(from, to, 1.0 - exp(-lambda * delta))
 
+## Returns the text so that a rich-text label shows it as it is, square brackets included.
+static func escape_bbcode(text:String) -> String:
+	return text.replace("[", "[lb]")
+
 #func _run():
 #	print("plugin_version: ", get_plugin_version())
 #	print("commit_sha: ", get_commit_sha())

@@ -41,7 +41,7 @@ func execute(exp:String):
 	exp = exp.lstrip(" ").rstrip(" ")
 	if exp.is_empty():
 		return
-	var echo:String = "[b][You][/b] " + exp
+	var echo:String = "[b][You][/b] " + PankuUtils.escape_bbcode(exp)
 	output.emit(echo)
 	output_echo.emit(echo)
 	var result = _module.core.gd_exprenv.execute(exp)
@@ -52,7 +52,7 @@ func execute(exp:String):
 			output.emit(result_str)
 			output_result.emit(result_str)
 	else:
-		var error_str:String = "[color=red]%s[/color]"%(result["result"])
+		var error_str:String = "[color=red]%s[/color]" % PankuUtils.escape_bbcode(result["result"])
 		output.emit(error_str)
 		output_error.emit(error_str)
 	_module.core.new_expression_entered.emit(exp, result)
@@ -88,7 +88,7 @@ func _ready():
 	_input_area.navigate_histories.connect(
 		func(histories, id):
 			if histories.size() > 0:
-				_hints.set_hints(histories)
+				_hints.set_hints(histories.map(PankuUtils.escape_bbcode))
 				_hints.selected = id
 				_hints.visible = true
 			else:
